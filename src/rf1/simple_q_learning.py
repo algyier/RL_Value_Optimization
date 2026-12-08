@@ -28,17 +28,6 @@ class Q_Learning:
                     action,
                     reward
                     )->float:
-        """
-        Calculates the new Q-Value.
-
-        Keyword arguments:
-        reward -- the archived reward: R(s,a)
-        max_next_reward -- $max_a(Q(s',a))$
-        discount_factor -- the set Discount Factor: ranks Relevance of future Return
-
-        Returns:
-        Float of the calculated Value
-        """
         return self.learning_rate * (reward + self.discount_factor * self.discount_factor * np.max(self.q_table[next_state]) - self.q_table[current_state, action])
 
 
